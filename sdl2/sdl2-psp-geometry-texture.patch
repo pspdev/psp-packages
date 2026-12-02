@@ -1,0 +1,11 @@
+--- a/src/render/psp/SDL_render_psp.c
++++ b/src/render/psp/SDL_render_psp.c
+@@ -1204,7 +1204,7 @@
+                 const Uint8 b = cmd->data.draw.b;
+                 PSP_BlendState state = {
+                     .color = GU_RGBA(r, g, b, a),
+-                    .texture = NULL,
++                    .texture = cmd->data.draw.texture,
+                     .mode = cmd->data.draw.blend,
+                     .shadeModel = GU_FLAT
+                 };

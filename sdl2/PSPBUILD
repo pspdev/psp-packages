@@ -1,6 +1,6 @@
 pkgname=sdl2
 pkgver=2.32.10
-pkgrel=2
+pkgrel=3
 pkgdesc="A library designed to provide low level access to audio, input, and graphics hardware"
 arch=(any)
 url="https://wiki.libsdl.org/SDL2/FrontPage"
@@ -14,15 +14,19 @@ source=(
     "https://github.com/libsdl-org/SDL/releases/download/release-${pkgver}/SDL2-${pkgver}.tar.gz"
     "CMakeLists.txt.sample"
     "main.c.sample"
+    "sdl2-psp-geometry-texture.patch"
 )
 sha256sums=(
     "5f5993c530f084535c65a6879e9b26ad441169b3e25d789d83287040a9ca5165"
+    "SKIP"
     "SKIP"
     "SKIP"
 )
 
 prepare() {
     cd "${srcdir}/SDL2-${pkgver}"
+    # PSP renderer: textured SDL_RenderGeometry() drew without its texture
+    patch -p1 < ../sdl2-psp-geometry-texture.patch || { exit 1; }
     sed -i '/^prefix=/s/=.*$/=${PSPDEV}\/psp/' sdl2.pc.in
 }
 
