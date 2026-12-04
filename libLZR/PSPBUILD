@@ -1,0 +1,35 @@
+pkgname=libLZR
+pkgver=1
+pkgrel=1
+pkgdesc="A library to de- and encode LZR streams (as used in the Sony PSP firmware)"
+arch=(any)
+url="https://github.com/PSP-Archive/libLZR"
+license=('Creative Commons Attribution-Share Alike 3.0')
+groups=('psp-libraries')
+depends=()
+makedepends=()
+optdepends=()
+source=('git+https://github.com/PSP-Archive/libLZR.git#commit=c3d653e60a9268042ac6803a1fa14b7c005e723f')
+sha256sums=('SKIP')
+
+
+build() {
+    cd "$pkgname"
+    mkdir -p build/psp
+    cd build/psp
+    psp-gcc -c -o libLZR.o ../../libLZR.c
+    psp-ar rcs liblzr.a libLZR.o
+}
+
+package() {
+    cd "$pkgname"
+    
+    mkdir -m 755 -p "${pkgdir}/psp/lib"
+    install -m 644 "build/psp/liblzr.a" "${pkgdir}/psp/lib"
+
+    mkdir -m 755 -p "${pkgdir}/psp/include/"
+    install -m 644 *.h "${pkgdir}/psp/include/"
+
+    mkdir -m 755 -p "$pkgdir/psp/share/licenses/$pkgname"
+    install -m 644 LICENSE "$pkgdir/psp/share/licenses/$pkgname"
+}
