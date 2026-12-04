@@ -17,7 +17,7 @@ build() {
     cd "$pkgname"
     mkdir -p build/psp
     cd build/psp
-    psp-gcc -c -o minilzo.o ../../libLZR.c
+    psp-gcc -c -o libLZR.o ../../libLZR.c
     psp-ar rcs liblzr.a libLZR.o
 }
 
