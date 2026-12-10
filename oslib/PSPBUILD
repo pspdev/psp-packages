@@ -1,5 +1,5 @@
 pkgname=oslib
-pkgver=1.5.7
+pkgver=1.7.0
 pkgrel=1
 pkgdesc="OldSchool Library (OSLib) is a lightweight and versatile C++ library designed to provide functionality and tools commonly used in classic game development and retro programming project"
 arch=(any)
@@ -9,7 +9,7 @@ groups=('psp-libraries')
 depends=('libmikmod' 'libpspmath' 'zlib' 'libpng' 'jpeg' 'giflib')
 makedepends=()
 optdepends=()
-source=("git+https://github.com/dogo/oslib.git#commit=7256582ba3c6ed7d497d106eb930c087d804c1ba")
+source=("git+https://github.com/dogo/oslib.git#commit=72cde59a21105acaf7c79e93e34a7dfc99c400cd")
 sha256sums=('SKIP')
 
 prepare() {
