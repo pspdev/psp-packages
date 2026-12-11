@@ -1,12 +1,12 @@
 pkgname=imgui
-pkgver="1.92.5"
-pkgrel=2
+pkgver="1.92.5.1"
+pkgrel=1
 pkgdesc="Dear ImGui: Bloat-free Graphical User interface for C++ with minimal dependencies (docking branch)"
 arch=(any)
 url="https://github.com/adriensalon/imgui_psp"
 license=("MIT")
 groups=("psp-libraries")
-depends=()
+depends=('libintrafont')
 makedepends=()
 optdepends=()
 source=("$pkgname::git+https://github.com/adriensalon/imgui_psp.git#tag=v${pkgver}")
