@@ -1,11 +1,10 @@
 # Build files for packages
-*/*/
+*/*/*/
 *.gz
 *.xz
 *.zip
 *.bz2
 __pycache__/
-repo/
 
 # do allow github workflow files
 !.github/workflows/
