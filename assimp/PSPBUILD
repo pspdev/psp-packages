@@ -1,0 +1,45 @@
+pkgname=assimp
+pkgver=6.0.6
+pkgrel=1
+pkgdesc="Open Asset Import Library is a library that loads various 3D file formats into a shared, in-memory format"
+arch=(any)
+license=('BSD-3-Clause')
+groups=('psp-libraries')
+url="https://www.assimp.org/"
+makedepends=()
+depends=("minizip")
+source=("git+https://github.com/assimp/assimp.git#commit=a79ff6bbce54d3e01186a918dc6374ed55317426")
+sha256sums=('SKIP')
+
+prepare() {
+    cd "$pkgname"
+    sed -i '/POSITION_INDEPENDENT_CODE/d' CMakeLists.txt
+    sed -i 's#@CMAKE_INSTALL_FULL_LIBDIR@#${PSPDEV}/psp/lib#' assimp.pc.in
+    sed -i 's#@CMAKE_INSTALL_FULL_INCLUDEDIR@#${PSPDEV}/psp/include#' assimp.pc.in
+}
+
+build() {
+  cd $pkgname
+  rm -rf build && mkdir -p build &&  cd build
+  cmake -DCMAKE_TOOLCHAIN_FILE=$PSPDEV/psp/share/pspdev.cmake -DCMAKE_INSTALL_PREFIX=${pkgdir}/psp \
+        -DASSIMP_BUILD_USE_CCACHE=OFF \
+        -DBUILD_SHARED_LIBS=OFF \
+        -DASSIMP_BUILD_TESTS=OFF \
+        -DASSIMP_INJECT_DEBUG_POSTFIX=OFF \
+        -DASSIMP_NO_EXPORT=ON \
+        -DASSIMP_BUILD_ALL_IMPORTERS_BY_DEFAULT=OFF \
+        -DASSIMP_BUILD_OBJ_IMPORTER=ON \
+        -DASSIMP_BUILD_GLTF_IMPORTER=ON \
+        -DASSIMP_WARNINGS_AS_ERRORS=OFF \
+        "${XTRA_OPTS[@]}" .. || { exit 1; }
+  make --quiet $MAKEFLAGS || { exit 1; }
+}
+
+package () {
+  cd "$pkgname/build"
+  make --quiet $MAKEFLAGS install
+
+  cd ..
+  mkdir -m 755 -p "$pkgdir/psp/share/licenses/$pkgname"
+  install -m 644 LICENSE "$pkgdir/psp/share/licenses/$pkgname"
+}
