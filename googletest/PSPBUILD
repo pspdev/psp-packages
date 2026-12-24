@@ -1,6 +1,6 @@
 pkgname=googletest
 pkgver=1.14.0
-pkgrel=4
+pkgrel=5
 pkgdesc="GoogleTest - Google Testing and Mocking Framework"
 arch=(any)
 url="google.github.io/googletest/"
@@ -14,14 +14,14 @@ sha256sums=('8ad598c73ad796e0d8280b082cebd82a630d73e73cd3c70057938a6501bba5d7')
 
 prepare() {
     cd "$pkgname-$pkgver"
-    sed -i 's#@CMAKE_INSTALL_FULL_LIBDIR@#${prefix}/lib#' googlemock/cmake/gmock_main.pc.in
-    sed -i 's#@CMAKE_INSTALL_FULL_INCLUDEDIR@#${prefix}/include#' googlemock/cmake/gmock_main.pc.in
-    sed -i 's#@CMAKE_INSTALL_FULL_LIBDIR@#${prefix}/lib#' googlemock/cmake/gmock.pc.in
-    sed -i 's#@CMAKE_INSTALL_FULL_INCLUDEDIR@#${prefix}/include#' googlemock/cmake/gmock.pc.in
-    sed -i 's#@CMAKE_INSTALL_FULL_LIBDIR@#${prefix}/lib#' googletest/cmake/gtest_main.pc.in
-    sed -i 's#@CMAKE_INSTALL_FULL_INCLUDEDIR@#${prefix}/include#' googletest/cmake/gtest_main.pc.in
-    sed -i 's#@CMAKE_INSTALL_FULL_LIBDIR@#${prefix}/lib#' googletest/cmake/gtest.pc.in
-    sed -i 's#@CMAKE_INSTALL_FULL_INCLUDEDIR@#${prefix}/include#' googletest/cmake/gtest.pc.in
+    sed -i 's#@CMAKE_INSTALL_FULL_LIBDIR@#${PSPDEV}/psp/lib#' googlemock/cmake/gmock_main.pc.in
+    sed -i 's#@CMAKE_INSTALL_FULL_INCLUDEDIR@#${PSPDEV}/psp/include#' googlemock/cmake/gmock_main.pc.in
+    sed -i 's#@CMAKE_INSTALL_FULL_LIBDIR@#${PSPDEV}/psp/lib#' googlemock/cmake/gmock.pc.in
+    sed -i 's#@CMAKE_INSTALL_FULL_INCLUDEDIR@#${PSPDEV}/psp/include#' googlemock/cmake/gmock.pc.in
+    sed -i 's#@CMAKE_INSTALL_FULL_LIBDIR@#${PSPDEV}/psp/lib#' googletest/cmake/gtest_main.pc.in
+    sed -i 's#@CMAKE_INSTALL_FULL_INCLUDEDIR@#${PSPDEV}/psp/include#' googletest/cmake/gtest_main.pc.in
+    sed -i 's#@CMAKE_INSTALL_FULL_LIBDIR@#${PSPDEV}/psp/lib#' googletest/cmake/gtest.pc.in
+    sed -i 's#@CMAKE_INSTALL_FULL_INCLUDEDIR@#${PSPDEV}/psp/include#' googletest/cmake/gtest.pc.in
 }
 
 build() {

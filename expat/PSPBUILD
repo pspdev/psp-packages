@@ -1,6 +1,6 @@
 pkgname=expat
 pkgver=2.7.1
-pkgrel=3
+pkgrel=4
 pkgdesc="XML parsing C library"
 arch=(any)
 url="https://libexpat.github.io/"
@@ -14,10 +14,7 @@ sha256sums=('0cce2e6e69b327fc607b8ff264f4b66bdf71ead55a87ffd5f3143f535f15cfa2')
 
 prepare() {
     cd "$pkgname-${pkgver}"
-    sed -i 's#@prefix@#${PSPDEV}/psp#' expat.pc.in
-    sed -i 's#@exec_prefix@#${prefix}#' expat.pc.in
-    sed -i 's#@libdir@#${prefix}/lib#' expat.pc.in
-    sed -i 's#@includedir@#${prefix}/include#' expat.pc.in
+    sed -i 's#$<TARGET_PROPERTY:expat,pkgconfig_prefix>#${PSPDEV}/psp#' expat.pc.cmake
 }
 
 build() {
