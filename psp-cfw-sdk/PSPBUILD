@@ -11,7 +11,7 @@ makedepends=()
 conflicts=('kubridge' 'libpspexploit' 'ark-dev-sdk')
 provides=('kubridge' 'libpspexploit' 'ark-dev-sdk')
 source=(
-  "git+https://github.com/pspdev/psp-cfw-sdk.git#commit=12c16163d14c0b7b4c9a5ee604f799886a2a4afc"
+  "git+https://github.com/pspdev/psp-cfw-sdk.git#commit=186d295b5d04907934db744bb73bb28c9269fec9"
   "gpl-3.0.txt"
 )
 sha256sums=(
